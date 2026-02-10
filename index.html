@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>llvost</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --pistachio:#93c572;
+  --dark:#0e1813;
+  --soft:#e7f3e2;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body{
+  background:var(--dark);
+  color:var(--soft);
+  overflow-x:hidden;
+}
+
+/* ---------- SECTIONS ---------- */
+section{
+  min-height:100vh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-bottom:4px solid var(--pistachio);
+  position:relative;
+}
+
+/* ---------- INTRO ---------- */
+#intro{
+  background:linear-gradient(150deg,#1a2a21,#0e1813);
+}
+
+#intro h1{
+  font-size:3rem;
+  letter-spacing:4px;
+  color:var(--pistachio);
+}
+
+#intro p{
+  margin-top:12px;
+  font-size:1rem;
+  opacity:0.8;
+}
+
+/* ---------- GALLERY ---------- */
+#gallery{
+  padding:80px 20px;
+  gap:90px;
+}
+
+/* PHOTO BLOCK */
+.photo-block{
+  width:90%;
+  max-width:620px;
+  opacity:0;
+  transform:translateX(-160px);
+  animation:slideIn 1.6s ease forwards;
+}
+
+.photo-block:nth-child(1){animation-delay:0.6s;}
+.photo-block:nth-child(2){animation-delay:2.2s;}
+.photo-block:nth-child(3){animation-delay:3.8s;}
+
+.photo-block img{
+  width:100%;
+  border-radius:18px;
+  border:3px solid var(--pistachio);
+  box-shadow:0 16px 42px rgba(0,0,0,0.45);
+}
+
+.photo-quote{
+  margin-top:16px;
+  text-align:center;
+  font-size:1.25rem;
+  color:var(--pistachio);
+}
+
+/* ---------- POEM ---------- */
+#poem{
+  margin-top:70px;
+  width:90%;
+  max-width:720px;
+}
+
+.poem-line{
+  text-align:center;
+  font-size:1.15rem;
+  opacity:0;
+  transform:translateY(10px);
+  animation:fadeUp 1.2s ease forwards;
+}
+
+.poem-line:nth-child(n){
+  animation-delay:calc(var(--i) * 0.7s);
+}
+
+/* ---------- PETALS ---------- */
+.petal{
+  position:fixed;
+  top:-80px;
+  pointer-events:none;
+  z-index:999;
+  opacity:0.9;
+}
+
+/* Shape variants */
+.petal.type1{
+  width:20px;
+  height:12px;
+  background:radial-gradient(circle at 30% 30%, #d8f0c8, #7fb069);
+  border-radius:70% 30% 70% 30%;
+}
+
+.petal.type2{
+  width:16px;
+  height:18px;
+  background:radial-gradient(circle at 40% 30%, #cce6b8, #6fa65c);
+  border-radius:50% 50% 60% 40%;
+}
+
+.petal.type3{
+  width:22px;
+  height:14px;
+  background:radial-gradient(circle at 30% 30%, #e0f5cf, #85b96f);
+  border-radius:80% 20% 60% 40%;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes slideIn{
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fall{
+  to{transform:translateY(120vh);}
+}
+
+@keyframes spin{
+  to{rotate:360deg;}
+}
+</style>
+</head>
+
+<body>
+
+<section id="intro">
+  <h1>DESIGNED AND PROGRAMMED</h1>
+  <p>llvost</p>
+</section>
+
+<section id="gallery">
+
+  <div class="photo-block">
+    <img src="photo1.jpg">
+    <div class="photo-quote">الحب لا يحتاج إلى صوت</div>
+  </div>
+
+  <div class="photo-block">
+    <img src="photo2.jpg">
+    <div class="photo-quote">بعض المشاعر تبقى صامتة</div>
+  </div>
+
+  <div class="photo-block">
+    <img src="photo3.jpg">
+    <div class="photo-quote">القلب يفهم دون حديث</div>
+  </div>
+
+  <div id="poem">
+    <div class="poem-line" style="--i:1">ليس كل حب يُقال</div>
+    <div class="poem-line" style="--i:2">بعضه يُشعر فقط</div>
+    <div class="poem-line" style="--i:3">ويعيش في الصمت</div>
+    <div class="poem-line" style="--i:4">دون وعد</div>
+    <div class="poem-line" style="--i:5">دون اعتراف</div>
+    <div class="poem-line" style="--i:6">هو نبض هادئ</div>
+    <div class="poem-line" style="--i:7">يسكن القلب</div>
+    <div class="poem-line" style="--i:8">ويطمئن الروح</div>
+    <div class="poem-line" style="--i:9">بلا صوت</div>
+    <div class="poem-line" style="--i:10">دائماً</div>
+  </div>
+
+</section>
+
+<script>
+/* WIND + PETAL SIMULATION (SAFE & STABLE) */
+
+const petals = [];
+const PETAL_COUNT = 36;
+let wind = 0;
+
+function createPetal(){
+  const p = document.createElement("div");
+  p.classList.add("petal");
+
+  const type = "type" + (1 + Math.floor(Math.random()*3));
+  p.classList.add(type);
+
+  p.x = Math.random() * window.innerWidth;
+  p.y = -100;
+  p.speedY = 0.6 + Math.random()*1.2;
+  p.speedX = -0.4 + Math.random()*0.8;
+  p.rotation = Math.random()*360;
+  p.rotationSpeed = -1 + Math.random()*2;
+
+  p.style.left = p.x + "px";
+  p.style.top = p.y + "px";
+
+  document.body.appendChild(p);
+  petals.push(p);
+}
+
+for(let i=0;i<PETAL_COUNT;i++){
+  createPetal();
+}
+
+/* Wind cuts */
+setInterval(()=>{
+  wind = (-2 + Math.random()*4);
+}, 1800);
+
+function animate(){
+  for(const p of petals){
+    p.y += p.speedY;
+    p.x += p.speedX + wind*0.3;
+    p.rotation += p.rotationSpeed;
+
+    if(p.y > window.innerHeight + 80){
+      p.y = -100;
+      p.x = Math.random()*window.innerWidth;
+    }
+
+    p.style.transform =
+      translate(${p.x}px, ${p.y}px) rotate(${p.rotation}deg);
+  }
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
